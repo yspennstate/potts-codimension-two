@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Area and perimeter rates for Potts lattice gauge theory in codimension two},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Area and perimeter rates for Potts lattice gauge theory in codimension two}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the free cyclic Potts gauge theory on $\Z^d$, $d\ge3$, in codimension two, for every integer $q\ge2$. We prove that below the dual of the bulk random-cluster threshold, minus the logarithm of a rectangular Wilson loop has a finite positive limit per unit of area. Above it, there is a finite positive limit per unit of boundary. Both hold as all sides of the rectangle grow, without a condition on percolation in slabs or on the shape of the rectangle. We also prove that in the Potts model on a periodic box of even side, at every temperature below the critical one, a twist costs at least a constant times the area of a cross section.
+\end{abstract}
+\noindent\textbf{Keywords.} Potts lattice gauge theory; Wilson loops; random-cluster model; surface tension; reflection positivity.
+
+\noindent\textbf{MSC 2020.} 82B20; 82B43; 60K35.
+
+\section{Introduction}\label{s:intro}
+In Potts lattice gauge theory in codimension two the variables sit on the cells of dimension $d-2$ and interact through the cells of dimension $d-1$. The theory is dual to the Potts model, and a Wilson loop bounding a flat rectangle of dimension $d-1$ measures, in the dual picture, the cost of an interface. One expects the cost to grow like the area of the rectangle in the ordered phase of the dual Potts model and like the area of its boundary in the disordered phase. We prove this, with limiting rates, for all integers $q\ge2$ and all $d\ge3$. The symbols are listed in the \hyperref[app:notation]{table at the end}.
+
+\subsection{The model and the results}
+\leavevmode\phantomsection\label{par:model}%
+Let $G=\Z/q\Z$ with $q\ge2$ an integer and $d\ge3$. In a finite cubical box of $\Z^d$ give each oriented $(d-2)$-cell $e$ a variable $\sigma_e\in G$, negated on reversal. Take the uniform measure reweighted by
+\[
+\prod_z\bigl(1+v\,\ind_{\{d\sigma(z)=0\}}\bigr),\qquad v=e^\beta-1,\qquad \beta>0,
+\]
+where $z$ runs over the $(d-1)$-cells of the box, called faces, and $d\sigma(z)$ is the oriented sum of $\sigma$ over the boundary of $z$. No condition is imposed on the boundary of the box.
+
+\leavevmode\phantomsection\label{par:rect}%
+Let $R$ be a coordinate rectangle of dimension $d-1$ with sides $m=(m_1,\dots,m_{d-1})$, put $\gamma=\partial R$ and $W=\exp(2\pi i\langle\sigma,\gamma\rangle/q)$, let $A=\prod_im_i$ be the number of faces of $R$, let $P=2\sum_i\prod_{j\ne i}m_j$ be the number of $(d-2)$-cells of $\gamma$, and let $f(m)=-\log\E W$, the expectation being the limit over increasing boxes.
+
+\leavevmode\phantomsection\label{par:pc}%
+Let $p_c=p_c(q,d)$ be the percolation threshold of the random-cluster model with cluster weight $q$ on $\Z^d$, and set
+\[
+p=\frac{q}{q+e^\beta-1},\qquad w=\frac{p}{1-p}=\frac qv,\qquad \beta_D=\log\Bigl(1+\frac{q(1-p_c)}{p_c}\Bigr),
+\]
+so that $p>p_c$ means $\beta<\beta_D$.
+
+\begin{theorem}\label{t:rates}
+Let $d\ge3$ and $q\ge2$ be integers. As $\min_im_i\to\infty$,
+\[
+\frac{f(m)}{A}\to a(\beta)\in(0,\infty)\quad(0<\beta<\beta_D),\qquad
+\frac{f(m)}{P}\to b(\beta)\in(0,\infty)\quad(\beta>\beta_D).
+\]
+\end{theorem}
+In words, for a large rectangle $-\log\E W$ grows like the area of $R$ when $\beta<\beta_D$ (the area law) and like the size of its boundary when $\beta>\beta_D$ (the perimeter law), and in both cases the constant of proportionality is a limit.
+
+\leavevmode\phantomsection\label{par:potts}%
+The second result concerns the Potts model itself. Let $L$ be even and $\T_L=(\Z/L\Z)^d$, with coordinates $0,\dots,L-1$. Fix $t\in G\setminus\{0\}$ and let $\alpha_{xy}=t$ on the edges in the last direction which go from level $L-1$ to level $0$, and $\alpha_{xy}=0$ on the other positive edges, with $\alpha_{yx}=-\alpha_{xy}$. Put
+\[
+Z_L(\alpha)=\sum_{\omega:\T_L\to G}\exp\Bigl(\kappa\sum_{xy}\ind_{\{\omega_y-\omega_x=\alpha_{xy}\}}\Bigr),
+\]
+the sum over $xy$ running over the edges, and let $Z_L(0)$ be the same sum without the twist. The bulk critical inverse temperature is $\kappa_c=-\log(1-p_c)$.
+
+\begin{theorem}\label{t:twist}
+Let $d\ge3$, $q\ge2$ and $\kappa>\kappa_c$. There is $c>0$ with $Z_L(\alpha)\le e^{-cL^{d-1}}Z_L(0)$ for every $t\ne0$ and every even $L$ large enough, where $c$ and the size required of $L$ depend on $d,q,\kappa$.
+\end{theorem}
+
+\subsection{Earlier results}
+For $d=3$, Theorem~\ref{t:rates} is the theorem of \cite{S3}, and the bound of Theorem~\ref{t:twist} appears there as a step of the proof. The method is that of \cite{S3}, carried out here in every dimension $d\ge3$, with the bound for the twisted Potts sum stated as a theorem. The dimension enters in two places. The block averages of the spins are controlled by a series with terms of order $(2^jr)^{1-d/2}$, where $r$ is a fixed length, and it converges because $d\ge3$. The boundary of the rectangle has dimension $d-2$, so the subadditivity and packing arguments for the perimeter rate are run on boxes of that dimension in place of line intervals.
+
+For $q=2$, Bricmont, Lebowitz and Pfister \cite{BLP} related the tension of Wilson loops in three dimensions to the surface tension of the Ising model, whose positivity throughout the ordered phase is due to Lebowitz and Pfister \cite{LP}. From it Bodineau \cite{Bod} deduced that the Ising random-cluster model percolates in slabs up to $p_c$; see also \cite{Severo}. For large $q$, Koteck\'y, Laanait, Messager and Ruiz \cite{KLMR} studied surface tensions and Wilson loops by Pirogov--Sinai theory, Laanait, Messager and Ruiz \cite{LMR} treated the string tension in four dimensions, and \cite{Slarge} proves area and perimeter laws with a single transition point for all intermediate degrees. Duncan and Schweinhart \cite{DS1} formulated the limits and developed the representation by random surfaces. In codimension two \cite{DS2} they obtained the area rate, with positivity above a threshold bounded by the threshold for percolation in slabs. That threshold equals $p_c$ for $q=2$ \cite{Bod}, so the area law is known in that case, but equality is not known for general $q$ (see also \cite{DS3}); below $p_c$ they obtained bounds of perimeter order and, for rectangles whose sides are not too unequal, a limiting perimeter rate. We have not found Theorem~\ref{t:rates} for $d\ge4$ and general $q$, or Theorem~\ref{t:twist} for $d\ge4$ and $q\ge3$ outside the large-$q$ regime, in the literature. The value $\beta=\beta_D$ is left aside.
+
+\subsection{Plan}
+Section~\ref{s:facts} collects the facts whose proofs in \cite{S3} need no change beyond the dimension of the cells. Section~\ref{s:blocks} gives the estimates for large blocks, where the dimension enters, and Section~\ref{s:twist} proves Theorem~\ref{t:twist}. The two parts of Theorem~\ref{t:rates} are proved in Sections~\ref{s:area} and~\ref{s:per}, and Section~\ref{s:open} lists open problems.
+
+\section{Facts which do not depend on the dimension}\label{s:facts}
+In this section $d\ge3$ is arbitrary. Constants $c,C_1>0$ depend on $d,q,p$ and may change from line to line.
+
+\subsection{Filling and duality}\label{ss:dual}
+\leavevmode\phantomsection\label{par:faces}%
+Chains and cochains have coefficients in $G$. In a box every cycle of positive dimension bounds and every closed cochain of positive degree is exact, by the prism homotopy of \cite[Section~2]{S3} applied in the $d$ coordinates one after the other. Expanding the product over faces into sets $S$ of \emph{open} faces, with $D$ the set of the others, called \emph{missing}, one finds that the box expectation of $W$ is the probability that $\gamma$ is the boundary of a chain on $S$. The conditional odds of opening a face are $v$ divided by the order of its boundary modulo the other open boundaries, an integer between $1$ and $q$. This gives positive association (the Fortuin--Kasteleyn--Ginibre, or FKG, inequality), comparison in $v$ and in the boundary condition, and existence of the limit over boxes, with $\E W\ge(1-p)^A$.
+
+\leavevmode\phantomsection\label{par:dual}%
+Take one vertex for each $d$-cube of the box and one exterior vertex, and one bond for each face. Let $C$ be the matrix of the coboundary from face cochains to cube cochains and $C_D$ its columns in $D$. The set $D$ has weight proportional to $w^{|D|}q^{k(D)}$, where $k(D)$ is the number of components of the graph with bonds $D$: this is the random-cluster model with all exterior bonds wired together, and in the limit $D$ has the wired bulk law with parameter $p$. There is no filling of $\gamma$ on $S$ if and only if some $u\in\ker C_D$ has $\langle u,R\rangle\ne0$. The proofs are those of \cite[Section~2]{S3}.
+
+\subsection{The bulk random-cluster model}\label{ss:bulk}
+\leavevmode\phantomsection\label{par:bulk}%
+One has $0<p_c<1$. Call $p$ \emph{regular} if the free and wired bulk laws $\phi^0_p$ and $\phi^1_p$ agree. Regular parameters are dense, and at a regular $p>p_c$ there is almost surely a unique infinite cluster and the law is mixing. For $p<p_c$ the probability that the origin is joined to distance $j$ decays exponentially in $j$ \cite{DRT}. These are proved in \cite[Section~3]{S3}, following Burton and Keane \cite{BK} for uniqueness and Duminil-Copin, Raoufi and Tassion \cite{DRT} for the decay; the changes are that there are at most $(2d)^j$ simple paths of length $j$, that a cube of side $j$ loses at most $d/j$ edges per vertex when a large cube is tiled, and that the derivative of the pressure is $d$ times the probability of an edge.
+
+\subsection{The twisted sum}\label{ss:shift}
+\leavevmode\phantomsection\label{par:torus}%
+Let $\phi_L$ be the random-cluster measure on $\T_L$ with $p=1-e^{-\kappa}$, and let $\mathcal C$ be the event that every closed walk of open bonds has $\alpha$-sum zero. Let $e_j$, $j\in G$, be the coordinate vectors of $\mathbb R^q$, $\bar e$ their mean, and $U_le_j=e_{j+l}$. For Potts spins $s_x=e_{\omega_x}-\bar e$ and a field $h:\T_L\to\mathbb R^q$ put
+\[
+\mathcal E_\alpha(h)=\sum_{xy}\norm{h_y-U_{\alpha_{xy}}h_x}^2=\langle h,K_\alpha h\rangle,\qquad
+Z_\alpha(h)=\sum_se^{-\kappa\mathcal E_\alpha(s+h)/2},
+\]
+and for a function $\Phi$ of the spins $\mathcal I_\alpha\Phi=\sum_s\Phi(s)e^{-\kappa\mathcal E_\alpha(s)/2}/Z_0(0)$. Then $\mathcal I_\alpha1=Z_L(\alpha)/Z_L(0)$. Expanding the weight into bonds, one has on $\mathcal C$ that the colours are fixed by one independent uniform colour for each component, and
+\begin{equation}\label{eq:sub}
+\mathcal I_\alpha\Phi=\phi_L\bigl[\ind_{\mathcal C}\,E_D\Phi\bigr],\qquad \mathcal I_\alpha1=\phi_L(\mathcal C),
+\end{equation}
+where $E_D$ is the average over these colours \cite[Section~4]{S3}. Reflection positivity \cite{FILS} gives $Z_\alpha(h)\le Z_0(0)$ for every $h$ \cite[Lemma~2]{S3}; the two cuts and the maximisation argument there make no use of $d=3$. Consequently, if $B_0$ is a linear map to a Euclidean space which kills the kernel of $K_\alpha$, $K_\alpha^+$ is the pseudoinverse of $K_\alpha$, $H=\kappa^{-1}B_0K_\alpha^+B_0^*$, $t_0>0$ and $2t_0\norm H\le1/2$, then
+\begin{equation}\label{eq:moment}
+\mathcal I_\alpha e^{t_0\norm{B_0s}^2}\le e^{2t_0\tr H}.
+\end{equation}
+
+\section{Estimates for large blocks}\label{s:blocks}
+\leavevmode\phantomsection\label{par:const}%
+Fix a regular $p\in(p_c,1)$ and let $\theta>0$ be the probability that a vertex lies in the infinite cluster. Put $\delta=\theta/100$, $\varepsilon=\theta/1000$, $\eta=\delta^2/512$, and choose $\rho\in(0,1)$ with $2\rho^{1/2^{d+1}}<1/2$. We choose a reach $s_0$, a fine length $r$, a buffer $R_0$, a block length $M$ and then $L$, in this order. All side lengths of sets of vertices count vertices, and distance is the maximum norm.
+
+\subsection{Clean tiles}
+\leavevmode\phantomsection\label{par:clean}%
+A \emph{tile} $F$ is a box of vertices with sides in $[r,2r]$. Let $Y$ be the set of vertices of $F$ whose open cluster reaches distance $s_0$ from them. The tile is \emph{clean} if $|Y|\le(\theta+\varepsilon)|F|$ and some open cluster inside $F$ enlarged by $R_0$ on every side contains at least $(\theta-\varepsilon)|F|$ vertices of $F$. Choose $s_0$ so that the probability of reaching distance $s_0$ is less than $\theta+\varepsilon/2$. For all large $r$ there is $R_0\ge s_0$ such that, when the enlarged tile embeds in $\T_L$, the conditional $\phi_L$-probability that $F$ is not clean, given all bonds outside the enlarged tile, is at most $\rho$. This is \cite[Section~5.1]{S3}: it uses only convergence of the averages over $F$ by mixing, uniqueness of the infinite cluster, and the comparison of the torus law with the free and wired laws.
+
+On $\mathcal C$ regard $S_x=s_x$ as a function of the colours of the components, with $\norm{S_x}^2=E_D\norm{s_x}^2$. On a box unwrapped from the torus a \emph{flat frame} replaces $S_x$ by $U_{\tau_x}S_x$, where $\tau_y-\tau_x=-\alpha_{xy}$ on its edges; two frames on a connected set differ by one rotation. For a set $F$ let $S_F$ be the average of $S_x$ over $F$ in a flat frame. The \emph{labels} of a component $X$, with root colour $j_X$, are $\theta(e_{j_X+l}-\bar e)$, $l\in G$. Two labels of one component differ in norm by $\sqrt2\,\theta$, and labels of two components by $\sqrt{2(1-1/q)}\,\theta\ge\theta$.
+
+\begin{lemma}\label{l:clean}
+If $(2s_0+1)^d<\varepsilon^2r^d$, then in a clean tile and in every flat frame $S_F$ is within $\delta$ of a label.
+\end{lemma}
+\begin{proof}
+Take the cluster of the second condition. It is too large to lie within distance $s_0$ of one of its vertices, so its vertices in $F$ belong to $Y$, and in the frame they carry one common spin. Their proportion in $F$ differs from $\theta$ by at most $\varepsilon$, and at most $2\varepsilon|F|$ other vertices lie in $Y$. A vertex outside $Y$ belongs to a cluster of at most $(2s_0+1)^d$ vertices. Spins of different clusters are orthogonal, so if $n_X$ vertices of $F\setminus Y$ lie in $X$, the squared norm of their contribution to $S_F$ is at most $\sum_Xn_X^2/|F|^2\le(2s_0+1)^d/|F|<\varepsilon^2$. Hence $S_F$ is within $4\varepsilon<\delta$ of a label.
+\end{proof}
+
+\subsection{Deficient blocks}
+\leavevmode\phantomsection\label{par:blocks}%
+Cut each coordinate circle into $k=\lfloor L/M\rfloor\ge6$ intervals of lengths between $M$ and $2M$, and each of these into intervals of lengths between $r$ and $2r$. The products give $k^d$ \emph{blocks} $Q$ and the tiles inside them. Two blocks are \emph{star neighbours} if their indices differ by at most one, cyclically, in every coordinate, and \emph{neighbours} if they differ by one step in one coordinate. A block is \emph{deficient} if clean tiles cover less than half of it.
+
+\begin{lemma}\label{l:def}
+For $N$ given distinct blocks the $\phi_L$-probability that all are deficient is at most $e^{-cM^dN}$ if $M$ is large enough; here $c$ may depend on $r$ and $R_0$.
+\end{lemma}
+\begin{proof}
+Among the given blocks choose at least $N/3^d$ which are not star neighbours of one another; their enlarged tiles are disjoint from block to block if $M>2R_0+2$. In each block sort the tiles by their indices modulo $n_0=\lceil4R_0/r\rceil+6$ in each coordinate. The enlarged tiles in one class are disjoint, and each class has at least $(M/(4rn_0))^d$ members for large $M$. Tile volumes differ by at most a factor $2^d$, so in a deficient block a proportion at least $2^{-d-1}$ of the tiles is not clean, hence also a proportion at least $2^{-d-1}$ of some class. Conditioning successively, given tiles with disjoint enlargements all fail with probability at most $\rho$ to the power of their number. For a class of size $j$ the union bound gives $2^j\rho^{j/2^{d+1}}\le2^{-j}$, and for classes prescribed in the chosen blocks the same bound multiplies. Choosing the classes costs at most $n_0^d$ per block, which the exponential absorbs.
+\end{proof}
+
+\subsection{Rough pairs}
+\leavevmode\phantomsection\label{par:pairs}%
+For two neighbouring blocks let $W_0$ be their union in a common flat frame; its sides lie between $M$ and $4M$, and $|W_0|\ge2M^d$. For a list of disjoint such unions let $B_0$ map a field $h$ to the values $h_F-h_{W_0}$, one at each vertex of each tile $F\subset W_0$, the averages being taken in the frame, and put $V=\sum|W_0|$. Then $B_0$ kills the kernel of $K_\alpha$.
+
+\begin{lemma}\label{l:trace}
+The matrix $H$ of Section~\ref{ss:shift} satisfies $\norm H\le C_1M^2$ and $\tr H\le C_1V\,r^{2-d}$, with $C_1$ depending only on $d,q,p$.
+\end{lemma}
+\begin{proof}
+On a box of vertices with longest side $\ell$ the squared deviations from the mean add to at most $d\ell^2$ times the squared differences over its edges: this is the one-dimensional inequality applied to the coordinates in turn. Averaging over tiles only decreases the deviations from $h_{W_0}$, and the energies of disjoint pairs add to at most $\mathcal E_\alpha(h)$. Taking $h=(K_\alpha^+)^{1/2}\zeta$ for a vector $\zeta$ gives energy at most $\norm\zeta^2$, and the bound for $\norm H$ follows.
+
+For the trace, start from $Q_0=F$ and take nested boxes $Q_i\subset W_0$, doubling each side, or stopping it at the side of $W_0$, until $W_0$ is reached. While $Q_i\ne W_0$ we have $2^ir\le4M$, every side of $Q_i$ is at least $2^ir/4$, and the longest side of $Q_{i+1}$ is at most $2^{i+2}r$. Hence
+\[
+\norm{h_{Q_i}-h_{Q_{i+1}}}\le|Q_i|^{-1/2}\Bigl(\sum_{x\in Q_{i+1}}\norm{h_x-h_{Q_{i+1}}}^2\Bigr)^{1/2}\le C_1(2^ir)^{1-d/2}\,\mathcal E_\alpha(h)^{1/2}.
+\]
+As $d\ge3$ this is a convergent geometric series, and $\norm{h_F-h_{W_0}}\le C_1r^{1-d/2}\mathcal E_\alpha(h)^{1/2}$. So every scalar row of $B_0(K_\alpha^+)^{1/2}$ has squared norm at most $C_1r^{2-d}$. There are $qV$ rows.
+\end{proof}
+
+\leavevmode\phantomsection\label{par:rough}%
+On $\mathcal C$ call the pair \emph{rough} if $\sum_{F\subset W_0}|F|\,\norm{S_F-S_{W_0}}^2>\eta|W_0|$.
+
+\begin{lemma}\label{l:rough}
+If $r$ is large and $N$ disjoint pairs are given, then $\phi_L(\mathcal C,\ \text{all of them rough})\le e^{-cM^{d-2}N}$.
+\end{lemma}
+\begin{proof}
+Choose $r$ so large that $2C_1r^{2-d}\le\eta/2$ and set $t_0=1/(4C_1M^2)$. On the event, $E_D\norm{B_0s}^2>\eta V$. By Jensen's inequality for $E_D$, then \eqref{eq:sub}, \eqref{eq:moment} and Lemma~\ref{l:trace},
+\[
+\phi_L(\mathcal C,\ \text{all rough})\le e^{-t_0\eta V}\,\mathcal I_\alpha e^{t_0\norm{B_0s}^2}\le e^{-t_0\eta V/2}.
+\]
+Finally $V\ge2M^dN$.
+\end{proof}
+
+\section{The cost of a twist}\label{s:twist}
+We call a block bad when it is deficient or belongs to a rough pair. Bad blocks are rare by Section~\ref{s:blocks}, and a twist which is compatible with the open bonds forces a connected set of bad blocks as large as a cross section of the torus.
+\begin{proof}[Proof of Theorem~\ref{t:twist}]
+Let first $p=1-e^{-\kappa}$ be regular. By \eqref{eq:sub} we have to bound $\phi_L(\mathcal C)$.
+
+\leavevmode\phantomsection\label{par:bad}%
+On $\mathcal C$ call a block \emph{bad} if it is deficient or belongs to a rough pair, and \emph{good} otherwise. For $N$ given blocks,
+\begin{equation}\label{eq:bad}
+\phi_L(\mathcal C,\ \text{all of them bad})\le e^{-g_MN},\qquad g_M\to\infty\quad(M\to\infty).
+\end{equation}
+Indeed, give each block a reason, deficiency or one of $2d$ rough pairs; there are at most $(2d+1)^N$ choices. If half of the blocks are deficient, use Lemma~\ref{l:def}. Otherwise at least $N/4$ distinct rough pairs are named. A pair shares a block with fewer than $4d$ pairs, itself included, so at least $N/(16d)$ disjoint ones remain, and Lemma~\ref{l:rough} applies. Since $d\ge3$, both exponents beat $N\log(2d+1)$ when $M$ is large.
+
+In a good block $Q$ use the original frame. If $W_0$ is a pair containing $Q$, Jensen's inequality gives $|Q|\,\norm{S_Q-S_{W_0}}^2\le\eta|W_0|$ in a common frame, and $|W_0|\le3|Q|$ since the two blocks differ in one side only. Half of $Q$ is covered by clean tiles, so one of them has $\norm{S_F-S_{W_0}}^2\le2\eta|W_0|/|Q|\le6\eta\le\delta^2$. By Lemma~\ref{l:clean}, $S_Q$ is within $3\delta$ of a label, which is unique. In a common frame two good neighbouring blocks have means within $2\delta$ of one another, and as $8\delta<\theta$ their labels coincide. So they belong to one component, and if $l_Q\in G$ is the residue of the label of $Q$ in its original frame, then $l_{Q'}-l_Q=\alpha'_{QQ'}$, where $\alpha'$ equals $t$ on the edges crossing the seam in the torus of blocks, of side $k$, and vanishes on the others.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.62]
+\foreach \x/\y in {0/2,1/2,2/3,3/4,4/3,5/3,6/2,7/2,4/0,1/5}{\fill (\x,\y) rectangle ++(1,1);}
+\draw (0,0) grid (8,6);
+\draw[dashed,->,very thick] (2.5,-0.5) -- (2.5,6.6);
+\end{tikzpicture}
+\caption{A section of the torus of blocks. Bad blocks are black. A star component of them which carries a nonzero sum meets every circle in the last direction (dashed), even where its blocks touch only at corners.}\label{fig:wall}
+\end{figure}
+
+\leavevmode\phantomsection\label{par:wall}%
+Extend $l$ arbitrarily to the bad blocks. The $1$-cochain $\xi=\alpha'-dl$ on the torus of blocks vanishes on edges between good blocks, has sum zero around each square, and has sum $t$ around each circle in the last direction. Split it according to the star components of the set of bad blocks, giving each remaining edge to the component of a bad end. The bad corners of a square are star neighbours, so on each square one piece coincides with $\xi$ and the others vanish. Hence every piece is closed, its sum around a circle in the last direction does not depend on the circle, and some piece has a nonzero sum (Figure~\ref{fig:wall}). Its component therefore meets all $k^{d-1}$ disjoint circles. It contains a star connected set of exactly $k^{d-1}$ blocks, which can be listed by a walk of $2(k^{d-1}-1)$ star steps through a spanning tree. There are $3^d-1$ possible steps, so by \eqref{eq:bad}
+\[
+\phi_L(\mathcal C)\le k^d(3^d-1)^{2(k^{d-1}-1)}e^{-g_Mk^{d-1}}.
+\]
+Fix $M$ with $g_M>2\log(3^d-1)+1$. As $k\ge L/(2M)$, we get $\phi_L(\mathcal C)\le e^{-cL^{d-1}}$ for large even $L$.
+
+For any $p>p_c$, take a regular parameter between $p_c$ and $p$. The event $\mathcal C$ is decreasing in the bonds, so the bound persists. The constant can be taken uniform in the finitely many values of $t$.
+\end{proof}
+
+\section{The area rate}\label{s:area}
+\begin{proof}[Proof of Theorem~\ref{t:rates} for $\beta<\beta_D$]
+\leavevmode\phantomsection\label{par:area}%
+Fix a rectangle $R$ and a finite box $\Lambda$ containing it in its interior, and let $L$ be a large even common multiple of $m_1,\dots,m_{d-1}$. Take $t=1$ and orient the cross section of the torus dual to the seam so that its dual cochain is $\alpha$. It is tiled by $L^{d-1}/A$ translates of $R$. For each translate ask for a filling by open faces inside the translated box. Conditioning on the other bonds of the torus can only identify exterior vertices of that box, the event is decreasing in the missing bonds, and so its probability is at least the probability $u_\Lambda$ that $\gamma$ has a filling in the free box $\Lambda$. By the FKG inequality all translates succeed together with probability at least $u_\Lambda^{L^{d-1}/A}$, although the boxes overlap. A filling differs from its tile by a cycle in the box, which is the boundary of a chain of $d$-cubes; hence on the open dual bonds $\alpha$ is the gradient of the sum of these chains, and $\mathcal C$ holds. By Theorem~\ref{t:twist},
+\[
+u_\Lambda^{L^{d-1}/A}\le\phi_L(\mathcal C)\le e^{-cL^{d-1}},
+\]
+with $\kappa=-\log(1-p)>\kappa_c$. Letting $\Lambda$ grow gives $(1-p)^A\le\E W\le e^{-cA}$ with $c$ independent of $R$.
+
+Fillings of the pieces of a partition of a rectangle add to a filling of the whole, so by the FKG inequality $f$ is subadditive in each side. Let $a=\inf_{m'}f(m')/\prod_im'_i$. Cover as much of $R$ as possible by translates of a rectangle with sides $m'$ and the rest by single faces, of which there are $o(A)$ as $\min_im_i\to\infty$, each costing at most $-\log(1-p)$. Hence $\limsup f(m)/A\le f(m')/\prod_im'_i$ for every $m'$. The lower bound $f(m)/A\ge a$ holds by definition, and $c\le a\le-\log(1-p)$.
+\end{proof}
+
+\section{The perimeter rate}\label{s:per}
+Let now $\beta>\beta_D$, so that $p<p_c$, and let $\mathbb P$ be the law of the set $D$ of missing faces in the infinite volume.
+
+\subsection{Witnesses}
+\leavevmode\phantomsection\label{par:witness}%
+Measure distances of faces between their lower corners. A \emph{witness} for $R$ is a face cochain $u$ with finite connected support in $D$, where faces of one $d$-cube are adjacent, such that $Cu=0$ and $\langle u,R\rangle\ne0$. By Section~\ref{ss:dual} and exponential decay, $\E W=\mathbb P(\text{no witness for }R)$ \cite[Section~7.1]{S3}. The same test, with finite $u$, makes sense for a coordinate half-hyperplane of faces in place of $R$. Let $\lambda$ be the longest side of the rectangular hull of the support of $u$, and enlarge the hull by two units on every side. The enlarged box meets the boundary of the tested surface: if it met the surface only away from the boundary, the pairing would be that with a whole hyperplane, and this vanishes, as one sees by summing $Cu=0$ over a long prism on the hyperplane. \emph{Mark} the first $(d-2)$-cell of the boundary which meets the enlarged box, in the lexicographic order of lower corners and then of directions. A witness of size $\lambda$ with a given mark contains a face within $\lambda+6$ of the mark which is joined in $D$ to distance at least $(\lambda-1)/2$. Hence the probability of a witness of size greater than $n$ with a given mark is at most
+\[
+\tau_n=\sum_{\lambda>n}C_1(\lambda+10)^de^{-c\lambda}\ \to\ 0 .
+\]
+\leavevmode\phantomsection\label{par:tail}%
+Excluding witnesses is decreasing in $D$, so by the FKG inequality there is no witness of size greater than $n$ for $R$ with probability at least $(1-\tau_n)^P$, when $\tau_n<1$.
+
+\subsection{Small witnesses along a piece of boundary}
+\leavevmode\phantomsection\label{par:piece}%
+The boundary of a half-hyperplane is a $(d-2)$-plane. For a box $I$ of $(d-2)$-cells in it, with sides $\ell_1,\dots,\ell_{d-2}$ listed in the order of the coordinates, let $A_n(I)$ be the event that there is no witness of size at most $n$ marked in $I$. It depends only on the set $J$ of faces within $R_n=n+10$ of $I$, and $|J|\le C_n\prod_i\ell_i$. Its probability does not depend on the half-hyperplane or the position: there is a lattice symmetry carrying one configuration to the other which keeps the order of the coordinates along the boundary, and hence the marking rule. Put $a_n(\ell_1,\dots,\ell_{d-2})=-\log\mathbb P(A_n(I))$. The FKG inequality makes $a_n$ subadditive in each side, and $a_n\le C_n\prod_i\ell_i$. Let $b_n$ be the infimum of $a_n(\ell,\dots,\ell)/\ell^{d-2}$. Tiling a large box by cubes of side $\ell$ and single cells, as in Section~\ref{s:area}, shows that
+\[
+\limsup_{\min_i\ell_i\to\infty}\frac{a_n(\ell_1,\dots,\ell_{d-2})}{\prod_i\ell_i}\le b_n .
+\]
+The numbers $b_n$ increase with $n$.
+
+Now remove from each of the $2(d-1)$ sides of $\gamma=\partial R$ the cells within $3R_n$ of its edges, where $\min_im_i>10R_n$. A witness of size at most $n$ marked at a remaining cell does not see the other sides, so $R$ and the half-hyperplane give it the same pairing and mark. At the removed cells, of which there are $o(P)$, exclude small witnesses by declaring all faces within $R_n$ open. Combining this with the events $A_n$ for the $2(d-1)$ remaining boxes and with the exclusion of large witnesses, by the FKG inequality,
+\begin{equation}\label{eq:upper}
+\limsup_{\min_im_i\to\infty}f(m)/P\le b_n-\log(1-\tau_n).
+\end{equation}
+
+\subsection{A relative comparison}
+\leavevmode\phantomsection\label{par:tube}%
+Let $T$ be a finite set of faces containing all faces within $h_0$ of $J$, and let $\mu_T$ be the law of Section~\ref{ss:dual} restricted to the columns in $T$, with all rows of the cubes kept. For large $h_0$,
+\begin{equation}\label{eq:rel}
+\mathbb P\bigl(A_n(I)\bigr)\ge\mu_T\bigl(A_n(I)\bigr)\,e^{-|J|\nu(h_0)},\qquad\nu(h_0)=-\log(1-C_1e^{-ch_0}),
+\end{equation}
+and for tests whose sets $T_i$ meet disjoint sets of cubes,
+\begin{equation}\label{eq:sep}
+\mathbb P\Bigl(\bigcap_iA_n(I_i)\Bigr)\le\prod_i\mu_{T_i}\bigl(A_n(I_i)\bigr).
+\end{equation}
+Both are proved in \cite[Section~7.3]{S3}: \eqref{eq:sep} from the factorisation of the image of $C$ over disjoint rows, and \eqref{eq:rel} by exploring the missing faces from outside $T$ and using exponential decay to show that the exploration stays away from $J$ at the stated cost. Neither argument uses the dimension.
+
+\subsection{The limit and its positivity}
+\begin{proof}[Proof of Theorem~\ref{t:rates} for $\beta>\beta_D$]
+Fix $n$, $h_0$ and $\ell$ and put $g_0=10(R_n+h_0+2)$. In each of the $2(d-1)$ sides of $\gamma$ pack cubes $I_i$ of $(d-2)$-cells of side $\ell$, separated from one another and from the edges of the side by at least $g_0$. For large $m$ the sets $T_i$ of faces within $R_n+h_0$ of $I_i$ meet disjoint sets of cubes, and the number of cubes is $(1+o(1))P/(\ell+g_0)^{d-2}$. If there is no witness for $R$, then every $A_n(I_i)$ holds. Apply \eqref{eq:sep} and then \eqref{eq:rel} to get
+\[
+\liminf f(m)/P\ge\frac{a_n(\ell,\dots,\ell)-C_n\ell^{d-2}\nu(h_0)}{(\ell+g_0)^{d-2}} .
+\]
+Letting $\ell\to\infty$ and then $h_0\to\infty$ shows that the lower limit is at least $b_n$, for every $n$. By \eqref{eq:upper} with one large $n$ the numbers $b_n$ are bounded, and then \eqref{eq:upper} with $n\to\infty$ gives $f(m)/P\to b=\lim_nb_n$.
+
+For positivity, a $(d-2)$-cell of $\gamma$ lies in four faces. If all four are missing, no chain on $S$ has the coefficient of $\gamma$ at that cell. Each face is missing with conditional probability at least $1/(1+v)$ whatever the other faces are. One may choose at least $P/(8(d-1))$ cells of $\gamma$ whose sets of four faces are disjoint, because each of the four faces has $2(d-1)$ cells of dimension $d-2$ in its boundary. Hence $\E W\le\bigl(1-(1+v)^{-4}\bigr)^{P/(8(d-1))}$, and $b>0$.
+\end{proof}
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item What are the two costs at $\beta=\beta_D$? The proof of the area rate uses a unique infinite cluster and the proof of the perimeter rate uses exponential decay, and neither is available at $p_c$ for general $q$. For large $q$ the area law holds there in the free state \cite{Slarge}.
+\item Does the slab percolation threshold of the random-cluster model equal $p_c$ for $q\ge3$ and $d\ge3$? Theorem~\ref{t:twist} rests on reflections of a periodic box, which give no information on connections inside a slab with free boundary.
+\item Does $-L^{1-d}\log(Z_L(\alpha)/Z_L(0))$ converge as $L\to\infty$, and does the bound of Theorem~\ref{t:twist} hold for odd $L$ or for boundary conditions of Dobrushin type? Reflection positivity needs an even periodic box, and there is no subadditivity between periodic boxes of different sizes.
+\item What is the behaviour of $f(m)$ when some sides of the rectangle stay bounded while the others grow? In the area regime the upper bound $\E W\le e^{-cA}$ still holds, but the subadditive argument gives a limit only when all sides grow, and in the perimeter regime witnesses near one side then feel the opposite side.
+\item For real $q\ge1$ the plaquette random-cluster model with these dual bonds is still defined. Do the two limits of Theorem~\ref{t:rates} hold for it? The argument of Section~\ref{s:twist} uses Potts spins and their reflection positivity, which require an integer $q$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper are at \url{https://github.com/yspennstate/potts-codimension-two}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. The three-dimensional case and the method are in \cite{S3}, whose declaration describes how that paper was produced. OpenAI Codex agents proposed the statements for general dimension and proved them from that paper. A Claude (Anthropic) agent checked the proofs for general dimension step by step. A Claude Sonnet 5.6 (Anthropic) agent checked the calculations once more, searched the literature and wrote the paper with its open problems. A second Claude Sonnet 5.6 agent, separate from the writer, checked the final text.
+
+The questions on the two rates were formulated by Duncan and Schweinhart \cite{DS1,DS2}. The proofs rest on reflection positivity in the form of Fr\"ohlich, Israel, Lieb and Simon \cite{FILS}, on the uniqueness argument of Burton and Keane \cite{BK}, and on the sharpness theorem of Duminil-Copin, Raoufi and Tassion \cite{DRT}. We have not found the two theorems in the literature beyond the cases described in Section~\ref{s:intro}. No proof assistant and no computer calculation was used. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BLP} J.~Bricmont, J.~L. Lebowitz and C.~E. Pfister, \emph{On the surface tension of lattice systems}, Ann. New York Acad. Sci. \textbf{337} (1980), 214--223. \url{https://doi.org/10.1111/j.1749-6632.1980.tb18021.x}
+\bibitem{BK} R.~M. Burton and M.~Keane, \emph{Density and uniqueness in percolation}, Comm. Math. Phys. \textbf{121} (1989), 501--505. \url{https://sites.math.northwestern.edu/~auffing/papers/BurtonKeane.pdf}
+\bibitem{DRT} H.~Duminil-Copin, A.~Raoufi and V.~Tassion, \emph{Sharp phase transition for the random-cluster and Potts models via decision trees}, Ann. of Math. \textbf{189} (2019), 75--99. \url{https://arxiv.org/abs/1705.03104}
+\bibitem{DS1} P.~Duncan and B.~Schweinhart, \emph{Topological phases in the plaquette random-cluster model and Potts lattice gauge theory}, Comm. Math. Phys. \textbf{406} (2025), article 145. \url{https://arxiv.org/abs/2207.08339}
+\bibitem{DS2} P.~Duncan and B.~Schweinhart, \emph{A sharp deconfinement transition for Potts lattice gauge theory in codimension two}, Comm. Math. Phys. \textbf{406} (2025), article 164. \url{https://arxiv.org/abs/2308.07534}
+\bibitem{DS3} P.~Duncan and B.~Schweinhart, \emph{A topological formula for Potts lattice gauge theory correlations}, preprint (2026). \url{https://arxiv.org/abs/2607.02434}
+\bibitem{FILS} J.~Fr\"ohlich, R.~Israel, E.~H. Lieb and B.~Simon, \emph{Phase transitions and reflection positivity. I. General theory and long range lattice models}, Comm. Math. Phys. \textbf{62} (1978), 1--34. \url{https://doi.org/10.1007/BF01940327}
+\bibitem{KLMR} R.~Koteck\'y, L.~Laanait, A.~Messager and J.~Ruiz, \emph{The $q$-state Potts model in the standard Pirogov--Sinai theory: surface tensions and Wilson loops}, J. Stat. Phys. \textbf{58} (1990), 199--248. \url{https://doi.org/10.1007/BF01020292}
+\bibitem{LMR} L.~Laanait, A.~Messager and J.~Ruiz, \emph{Discontinuity of the Wilson string tension in the 4-dimensional lattice pure gauge Potts model}, Comm. Math. Phys. \textbf{126} (1989), 103--131. \url{https://doi.org/10.1007/BF02124333}
+\bibitem{LP} J.~L. Lebowitz and C.~E. Pfister, \emph{Surface tension and phase coexistence}, Phys. Rev. Lett. \textbf{46} (1981), 1031. \url{https://doi.org/10.1103/PhysRevLett.46.1031}
+\bibitem{Bod} T.~Bodineau, \emph{Slab percolation for the Ising model}, Probab. Theory Related Fields \textbf{132} (2005), 83--118. \url{https://doi.org/10.1007/s00440-004-0391-6}
+\bibitem{Severo} F.~Severo, \emph{Slab percolation for the Ising model revisited}, preprint (2023). \url{https://arxiv.org/abs/2312.06831}
+\bibitem{S3} Y.~Shmalo, \emph{Area and perimeter rates for Wilson loops in the three-dimensional cyclic Potts gauge model}, 2026. \url{https://doi.org/10.5281/zenodo.25653051}
+\bibitem{Slarge} Y.~Shmalo, \emph{Area and perimeter laws for Potts lattice gauge theories at large $q$}, 2026. \url{https://doi.org/10.5281/zenodo.25738375}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$G$, $q$, $d$, $\sigma_e$, $e$, $v$, $\beta$, $z$, $d\sigma$ & colours and their number; dimension; gauge variable; cell; weight; coupling; face; coboundary & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\[4pt]
+$R$, $m$, $m_i$, $\gamma$, $W$, $A$, $P$, $f$ & rectangle; its sides; its boundary; Wilson loop; area; boundary size; minus log expectation & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:rect]{p.~\pageref*{par:rect}}\\[4pt]
+$p_c$, $p$, $w$, $\beta_D$ & threshold; dual parameter; odds; dual critical coupling & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:pc]{p.~\pageref*{par:pc}}\\[4pt]
+$a(\beta)$, $b(\beta)$ & area rate; perimeter rate & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:rates]{Thm.~\ref*{t:rates}}\\[4pt]
+$L$, $\T_L$, $t$, $\alpha$, $\alpha_{xy}$, $\omega_x$, $\kappa$, $\kappa_c$, $Z_L$ & side; torus; twist; twist field; Potts colouring; inverse temperature; its critical value; partition sum & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:potts]{p.~\pageref*{par:potts}}\\[4pt]
+$S$, $D$ & open and missing faces & \hyperref[ss:dual]{\S\ref*{ss:dual}} & \hyperref[par:faces]{p.~\pageref*{par:faces}}\\[4pt]
+$C$, $C_D$, $k(D)$, $u$ & coboundary matrix; its columns; number of components; face cochain & \hyperref[ss:dual]{\S\ref*{ss:dual}} & \hyperref[par:dual]{p.~\pageref*{par:dual}}\\[4pt]
+$\phi^0_p$, $\phi^1_p$ & free and wired bulk laws & \hyperref[ss:bulk]{\S\ref*{ss:bulk}} & \hyperref[par:bulk]{p.~\pageref*{par:bulk}}\\[4pt]
+$\phi_L$, $\mathcal C$, $e_j$, $U_l$, $s_x$, $\mathcal E_\alpha$, $K_\alpha$, $Z_\alpha(h)$, $\mathcal I_\alpha$, $\Phi$, $E_D$, $\bar e$, $\ind$, $B_0$, $H$, $t_0$ & torus law; compatibility; basis; rotation; spin; energy; its matrix; shifted sum; normalised sum; function of the spins; colour average; mean of the basis; indicator; linear map; its covariance; exponent & \hyperref[ss:shift]{\S\ref*{ss:shift}} & \hyperref[par:torus]{p.~\pageref*{par:torus}}\\[4pt]
+$\theta$, $\delta$, $\varepsilon$, $\eta$, $\rho$, $s_0$, $r$, $R_0$, $M$ & cluster density; tolerances; failure bound; reach; tile length; buffer; block length & \hyperref[s:blocks]{\S\ref*{s:blocks}} & \hyperref[par:const]{p.~\pageref*{par:const}}\\[4pt]
+$F$, $Y$, $S_x$, $\tau_x$, $S_F$, $X$, $j_X$, $N$ & tile; vertices reaching far; spin as a function; frame; mean; component; its colour; number of chosen blocks or pairs & \hyperref[s:blocks]{\S\ref*{s:blocks}} & \hyperref[par:clean]{p.~\pageref*{par:clean}}\\[4pt]
+$k$, $Q$, $W_0$, $V$, $h_{W_0}$ & blocks per direction; block; pair; total volume; mean over the pair & \hyperref[s:blocks]{\S\ref*{s:blocks}} & \hyperref[par:blocks]{p.~\pageref*{par:blocks}}\\[4pt]
+$g_M$, $l_Q$, $\alpha'$, $\xi$ & rate for bad blocks; label residue; coarse twist; residual cochain & \hyperref[s:twist]{\S\ref*{s:twist}} & \hyperref[par:bad]{p.~\pageref*{par:bad}}\\[4pt]
+$\Lambda$, $u_\Lambda$ & finite box; filling probability in it & \hyperref[s:area]{\S\ref*{s:area}} & \hyperref[par:area]{p.~\pageref*{par:area}}\\[4pt]
+$\mathbb P$, $\lambda$, $\tau_n$, $n$ & law of missing faces; witness size; tail bound; size cut-off & \hyperref[s:per]{\S\ref*{s:per}} & \hyperref[par:witness]{p.~\pageref*{par:witness}}\\[4pt]
+$I$, $\ell_i$, $A_n(I)$, $J$, $R_n$, $a_n$, $b_n$ & boundary box; its sides; no small witness; test set; its radius; cost; cost per cell & \hyperref[s:per]{\S\ref*{s:per}} & \hyperref[par:piece]{p.~\pageref*{par:piece}}\\[4pt]
+$T$, $\mu_T$, $h_0$, $\nu$, $g_0$ & tube; restricted law; its width; comparison error; gap & \hyperref[s:per]{\S\ref*{s:per}} & \hyperref[par:tube]{p.~\pageref*{par:tube}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}

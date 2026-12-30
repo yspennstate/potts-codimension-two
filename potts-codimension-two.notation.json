@@ -1,0 +1,333 @@
+{
+  "labels": {
+    "par:area": [
+      "5",
+      "7",
+      "section*.16"
+    ],
+    "par:bad": [
+      "4",
+      "6",
+      "section*.14"
+    ],
+    "par:blocks": [
+      "3.2",
+      "4",
+      "section*.11"
+    ],
+    "par:bulk": [
+      "2.2",
+      "3",
+      "section*.7"
+    ],
+    "par:clean": [
+      "3.1",
+      "4",
+      "section*.10"
+    ],
+    "par:const": [
+      "3",
+      "4",
+      "section*.9"
+    ],
+    "par:dual": [
+      "2.1",
+      "3",
+      "section*.6"
+    ],
+    "par:faces": [
+      "2.1",
+      "3",
+      "section*.5"
+    ],
+    "par:model": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "par:pc": [
+      "1.1",
+      "2",
+      "section*.3"
+    ],
+    "par:piece": [
+      "6.2",
+      "8",
+      "section*.19"
+    ],
+    "par:potts": [
+      "1.1",
+      "2",
+      "section*.4"
+    ],
+    "par:rect": [
+      "1.1",
+      "1",
+      "section*.2"
+    ],
+    "par:torus": [
+      "2.3",
+      "3",
+      "section*.8"
+    ],
+    "par:tube": [
+      "6.3",
+      "8",
+      "section*.20"
+    ],
+    "par:witness": [
+      "6.1",
+      "7",
+      "section*.17"
+    ],
+    "s:area": [
+      "5",
+      "7",
+      "section.5"
+    ],
+    "s:blocks": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "s:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "s:per": [
+      "6",
+      "7",
+      "section.6"
+    ],
+    "s:twist": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "ss:bulk": [
+      "2.2",
+      "3",
+      "subsection.2.2"
+    ],
+    "ss:dual": [
+      "2.1",
+      "3",
+      "subsection.2.1"
+    ],
+    "ss:shift": [
+      "2.3",
+      "3",
+      "subsection.2.3"
+    ],
+    "t:rates": [
+      "1.1",
+      "2",
+      "theorem.1.1"
+    ]
+  },
+  "pdf": "871db6f54338342818e06385d869549dc38a794de537265d229c829778263e4f",
+  "review": {
+    "items": {
+      "70:C_1": {
+        "reason": "A positive constant, introduced where the sentence says so",
+        "row": 0
+      },
+      "70:C_n": {
+        "reason": "A positive constant, introduced where the sentence says so",
+        "row": 0
+      },
+      "70:I_i": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:L^{d-1}": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:M^2": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:M^d": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:Q_i": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:Q_{i+1}": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:S_Q": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:S_{W_0}": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:T_i": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:Z_0": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:\\E": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\Z": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\Z^d": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\delta^2": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:\\mathbbR^q": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\norm": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\tr": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:\\varepsilon^2": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:\\zeta": {
+        "reason": "A test vector introduced and used in one sentence of a proof",
+        "row": 0
+      },
+      "70:\\zeta^2": {
+        "reason": "The square of the norm of the test vector of the same sentence",
+        "row": 0
+      },
+      "70:c": {
+        "reason": "A positive constant, introduced where the sentence says so",
+        "row": 0
+      },
+      "70:e^\\beta": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:e^{-\\kappa}": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:e^{-cA}": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:h_F": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:h_x": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "An index or an element bound in the sentence where it appears",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "An index or an element bound in the sentence where it appears",
+        "row": 0
+      },
+      "70:k^d": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:k^{d-1}": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "An index or an element bound in the sentence where it appears",
+        "row": 0
+      },
+      "70:m'": {
+        "reason": "Sides of a second rectangle, the listed m, inside one proof",
+        "row": 0
+      },
+      "70:m'_i": {
+        "reason": "Sides of a second rectangle, the listed m, inside one proof",
+        "row": 0
+      },
+      "70:m_1": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:m_{d-1}": {
+        "reason": "A listed quantity at a particular index",
+        "row": 0
+      },
+      "70:n_0": {
+        "reason": "A number of classes fixed and used inside one proof, where it is defined",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "Standard notation: a number set, the constant pi, the expectation, a norm or a trace",
+        "row": 0
+      },
+      "70:r^{2-d}": {
+        "reason": "A power or an exponential of listed quantities",
+        "row": 0
+      },
+      "70:s": {
+        "reason": "The field of Potts spins, the listed spin without its vertex",
+        "row": 0
+      },
+      "70:target-row-11@par:clean": {
+        "reason": "The row collects the notation of the tiles; the frames, means and the number of chosen blocks follow in the next paragraphs of the section",
+        "row": 11
+      },
+      "70:target-row-12@par:blocks": {
+        "reason": "The row collects the notation of blocks and pairs, which starts here and is completed with the rough pairs below",
+        "row": 12
+      },
+      "70:target-row-13@par:bad": {
+        "reason": "The row lists the objects of the proof which starts at this paragraph",
+        "row": 13
+      },
+      "70:target-row-17@par:tube": {
+        "reason": "The row lists the tube, its law and its width; the gap is chosen in the proof just below",
+        "row": 17
+      },
+      "70:target-row-9@par:torus": {
+        "reason": "The row collects the notation of the subsection, which starts here; the linear map, its covariance and the exponent come with the moment bound just below",
+        "row": 9
+      },
+      "70:x": {
+        "reason": "An index or an element bound in the sentence where it appears",
+        "row": 0
+      },
+      "70:y": {
+        "reason": "An index or an element bound in the sentence where it appears",
+        "row": 0
+      }
+    },
+    "source": "6590a4a7a736bb2fd104901e887a5fffce1aa5c655667c5b133367e0da6f56b9"
+  },
+  "source": "6590a4a7a736bb2fd104901e887a5fffce1aa5c655667c5b133367e0da6f56b9",
+  "version": "1.0"
+}
